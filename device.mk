@@ -31,6 +31,15 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/camera/config/ov64b40_tele:$(TARGET_COPY_OUT_ODM)/etc/camera/config/ov64b40_tele \
     $(LOCAL_PATH)/configs/camera/CameraHWConfiguration.config:$(TARGET_COPY_OUT_ODM)/etc/camera/CameraHWConfiguration.config
 
+PRODUCT_PACKAGES += \
+    camera.oemlayer.oisshim \
+    com.oplus.node.mvgsat.oisshim \
+    com.oplus.node.preview.oisshim \
+    com.oplus.node.sstabrealt.oisshim \
+    com.qti.node.dewarp.oisshim \
+    com.qti.node.eisv3.oisshim \
+    com.qti.node.gme.oisshim
+
 # Display
 $(call soong_config_set,qtidisplay,bitclk_rate_permissive,true)
 $(call soong_config_set,surfaceflinger,frame_rate_category_high,120)

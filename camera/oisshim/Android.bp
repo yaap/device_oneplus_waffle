@@ -1,0 +1,72 @@
+// OIS data for apps: a wrapper in front of the OPlus camera module and stubs in front of six CHI nodes.
+// proprietary-files.txt renames the real libraries into odm/lib64/hw/oisshim/; see oisshim.c.
+
+cc_defaults {
+    name: "oisshim_defaults",
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fvisibility=hidden",
+    ],
+    shared_libs: ["liblog"],
+}
+
+cc_library_shared {
+    name: "camera.oemlayer.oisshim",
+    defaults: ["oisshim_defaults"],
+    device_specific: true,
+    relative_install_path: "hw",
+    stem: "camera.oemlayer",
+    srcs: ["oisshim.c"],
+}
+
+// One copy of the stub per node, installed under the node's own name in the node's own partition.
+cc_defaults {
+    name: "oisshim_node_defaults",
+    defaults: ["oisshim_defaults"],
+    relative_install_path: "camera/components",
+    srcs: ["nodestub.c"],
+}
+
+cc_library_shared {
+    name: "com.oplus.node.mvgsat.oisshim",
+    defaults: ["oisshim_node_defaults"],
+    device_specific: true,
+    stem: "com.oplus.node.mvgsat",
+}
+
+cc_library_shared {
+    name: "com.oplus.node.preview.oisshim",
+    defaults: ["oisshim_node_defaults"],
+    device_specific: true,
+    stem: "com.oplus.node.preview",
+}
+
+cc_library_shared {
+    name: "com.oplus.node.sstabrealt.oisshim",
+    defaults: ["oisshim_node_defaults"],
+    device_specific: true,
+    stem: "com.oplus.node.sstabrealt",
+}
+
+cc_library_shared {
+    name: "com.qti.node.dewarp.oisshim",
+    defaults: ["oisshim_node_defaults"],
+    vendor: true,
+    stem: "com.qti.node.dewarp",
+}
+
+cc_library_shared {
+    name: "com.qti.node.eisv3.oisshim",
+    defaults: ["oisshim_node_defaults"],
+    vendor: true,
+    stem: "com.qti.node.eisv3",
+}
+
+cc_library_shared {
+    name: "com.qti.node.gme.oisshim",
+    defaults: ["oisshim_node_defaults"],
+    vendor: true,
+    stem: "com.qti.node.gme",
+}
