@@ -122,7 +122,6 @@ odm/lib64/camera/com.qti.tuned.sunny_ov64b40_tele.bin|e8858ff929d3d05d1f90af2a8d
 # Camera
 odm/bin/hw/vendor.oplus.hardware.cammidasservice-V1-service
 odm/etc/camera/AiFace.json
-odm/etc/camera/CameraOemConfiguration.config
 odm/etc/camera/FaceRestoreConfig.json
 odm/etc/camera/M_FaceAttribute_RGB.model
 odm/etc/camera/Vega_Attribute_Face_RGB.model
