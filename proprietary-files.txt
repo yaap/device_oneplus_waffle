@@ -112,7 +112,7 @@ odm/etc/lvacfs_params/2mic/audiozoom_9.txt
 
 # Camera(modded)
 odm/lib64/camera/com.qti.sensormodule.qtech_imx581.bin|9d463118188b113ee9a6a2ef88e67b72c0b0bd3b
-odm/lib64/camera/com.qti.sensormodule.sunny_lyt808.bin|6f0eb4b69154d13556bd96e451665199b1bd3f4f
+odm/lib64/camera/com.qti.sensormodule.sunny_lyt808.bin|39eaf8cf576edd2a07363bf71de9255992ae5783
 odm/lib64/camera/com.qti.sensormodule.sunny_ov64b40_tele.bin|31d2f8cc1fc668a177d776bdf4aafe275f5c3d85
 odm/lib64/camera/com.qti.tuned.qtech_imx581_wide.bin|9f13572eedab7cefa64f5c14d79127ad03cc85d8
 odm/lib64/camera/com.qti.tuned.qtech_imx615_front.bin|a150ac9fa8a7f99e7b330851435d63ff801e7c29
