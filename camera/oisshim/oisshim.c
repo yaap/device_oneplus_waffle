@@ -69,7 +69,7 @@ static int lens_of(int phys_id) {
 #define RAD_PER_DEG 0.017453293f
 #define MAX_PER_RESULT 512
 #define FIRST_SPAN_NS 300000000LL  // a device's first result (or one after a gap) gets at most this much history
-#define WANT_HOLD_NS 1500000000LL  // keep the NCS source this long after the last request that asked
+#define WANT_HOLD_NS 1500000000LL  // keep the NCS source this long after the last request that asked, or until close
 // vendor.oisshim.intrinsics, read when a camera opens: unset or nonzero = add the lens intrinsics samples (see
 // the top), 0 = off. Only the OIS samples are added then.
 #define INTR_PROP "vendor.oisshim.intrinsics"
@@ -208,7 +208,7 @@ static const char* g_src_name;
 static DataSource g_src[NLENS];
 static int g_src_ok[NLENS];
 static uint64_t g_last[NLENS];  // newest record per lens: QTimer ticks (type 10) or QTimer ns (type 6)
-static int64_t g_wanted_until;  // boot ns; set by requests that ask for OIS data (atomic)
+static int64_t g_wanted_until;  // boot ns; set by requests that ask for OIS data, cleared on close (atomic)
 
 #define RING 8192  // 16 s at 500 Hz
 typedef struct { int64_t ts; float x, y; } Sample;  // ts boot ns; x, y hall codes
@@ -939,6 +939,8 @@ static int op_request(void* dev, void* reqv) {
 }
 static int dev_close(void* dev) {
     Dev* d = DEV(dev);
+    // Before the close: another camera may have no OIS lens, and CamX crashes when its session is asked for OIS data.
+    __atomic_store_n(&g_wanted_until, 0, __ATOMIC_RELAXED);
     int r = d->real->common.close(d->real);
     LOGI("camera %d closed", d->id);
     free(d);
